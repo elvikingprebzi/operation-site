@@ -66,7 +66,8 @@ function logAttempt({ fieldId, value, ok, req }) {
     userAgent: req.headers["user-agent"] || null
   };
 
-  fs.appendFileSync(ATTEMPTS_FILE, JSON.stringify(entry) + "\n", "utf8")
+  fs.appendFileSync(ATTEMPTS_FILE, JSON.stringify(entry) + "\n", "utf8");
+}
 
   // Admin: view attempts log in browser (and optionally download)
 app.get("/api/admin/attempts", requireBasicAuth, (req, res) => {
@@ -93,7 +94,6 @@ app.get("/api/admin/attempts", requireBasicAuth, (req, res) => {
     return res.status(500).json({ ok: false, error: "Could not read log file" });
   }
 });
-}
 // ============================================================================
 
 app.use(helmet());
