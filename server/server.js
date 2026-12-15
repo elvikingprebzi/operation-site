@@ -1,4 +1,5 @@
 import express from "express";
+import { mountChristmas } from "./christmas.js";
 import helmet from "helmet";
 import rateLimit from "express-rate-limit";
 import bcrypt from "bcryptjs";
@@ -263,6 +264,8 @@ app.post("/api/admin/clearAll", requireBasicAuth, (req, res) => {
 
   res.json({ ok: true });
 });
+
+mountChristmas(app);
 
 app.listen(PORT, () => {
   console.log(`Server running on http://localhost:${PORT}`);
