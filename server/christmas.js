@@ -26,13 +26,34 @@ function authorized(req){
   if(!cookie)return false;
   const [expires,sig]=cookie.slice('christmas_access='.length).split('.');
   return Boolean(sig && Number(expires)>Date.now() && equal(sig,signature(expires)));
-}
-export function mountChristmas(app){
+
+}export function mountChristmas(app, logAttempt){
   const limiter=rateLimit({windowMs:60_000,max:30,standardHeaders:true,legacyHeaders:false});
   app.post('/api/christmas/unlock',limiter,(req,res)=>{
     res.set('Cache-Control','no-store');
     if(!PASSWORD)return res.status(503).json({ok:false});
-    if(typeof req.body?.password!=='string'||!equal(req.body.password,PASSWORD))return res.status(401).json({ok:false});
+    const value = req.body?.password;
+
+if (typeof value !== 'string') {
+  return res.status(400).json({ ok: false });
+}
+
+const ok = equal(value, PASSWORD);
+
+try {
+  logAttempt({
+    fieldId: "christmas",
+    value,
+    ok,
+    req
+  });
+} catch (error) {
+  console.error("Christmas logging failed:", error.message);
+}
+
+if (!ok) {
+  return res.status(401).json({ ok: false });
+}
     if(REQUIRE_COUNTDOWN_END&&Date.now()<DEADLINE)return res.status(403).json({ok:false});
     const expires=String(Date.now()+EXPIRES_SECONDS*1000);
     res.cookie('christmas_access',expires+'.'+signature(expires),{httpOnly:true,sameSite:'strict',secure:process.env.NODE_ENV==='production',maxAge:EXPIRES_SECONDS*1000,path:'/api/christmas/video'});
