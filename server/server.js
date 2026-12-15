@@ -265,7 +265,7 @@ app.post("/api/admin/clearAll", requireBasicAuth, (req, res) => {
   res.json({ ok: true });
 });
 
-mountChristmas(app);
+mountChristmas(app, logAttempt);
 
 app.listen(PORT, () => {
   console.log(`Server running on http://localhost:${PORT}`);
