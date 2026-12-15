@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>OPERATION RØV OG NØGLER JUL 2026</title>
+  <link rel="stylesheet" href="/christmas.css">
+  <script src="/christmas.js" defer></script>
+</head>
+<body>
+  <main class="christmas">
+    <section class="panel" aria-label="Christmas countdown">
+      <div class="countdown" role="timer" aria-label="Countdown to 24 December at 23:00 CET">
+        <div><span id="days">--</span><small>DAGE</small></div><b aria-hidden="true">:</b>
+        <div><span id="hours">--</span><small>TIMER</small></div><b aria-hidden="true">:</b>
+        <div><span id="minutes">--</span><small>MIN</small></div><b aria-hidden="true">:</b>
+        <div><span id="seconds">--</span><small>SEK</small></div>
+      </div>
+      <form id="unlock">
+        <label for="password">INDTAST KODEORD</label>
+        <div class="entry">
+          <input id="password" name="password" type="password" autocomplete="off" required>
+          <button type="submit">OK</button>
+        </div>
+        <p id="message" role="status"></p>
+      </form>
+      <section id="reveal" hidden aria-label="Unlocked video">
+        <video id="video" controls playsinline preload="none"></video>
+      </section>
+    </section>
+  </main>
+</body>
+</html>

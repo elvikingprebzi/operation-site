@@ -1,0 +1,23 @@
+:root{--red:#ff2a2a;--green:#22ff66;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;background:#070707}
+.christmas{min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;justify-content:center;background:url('/christmas-background.png') center 25%/cover no-repeat;padding:24px 16px max(24px,env(safe-area-inset-bottom))}
+.panel{width:min(680px,100%);text-align:center;padding:16px 8px}
+.countdown{display:flex;align-items:flex-start;justify-content:center;gap:clamp(4px,1.2vw,14px);color:var(--red);font-weight:800;font-variant-numeric:tabular-nums;text-shadow:0 2px 3px #000,0 0 18px #000,0 0 10px rgba(255,42,42,.25)}
+.countdown div{flex:1;min-width:0}
+.countdown span,.countdown b{font-size:clamp(35px,10.4vw,88px);line-height:1;display:block;letter-spacing:0}
+.countdown small{display:block;font-size:clamp(10px,2.7vw,16px);letter-spacing:1px;margin-top:6px}
+#unlock{width:min(430px,100%);margin:24px auto 0}
+#unlock label{display:block;color:var(--red);font-weight:800;letter-spacing:1px;text-shadow:0 1px 4px #000,0 0 12px #000;margin-bottom:8px}
+.entry{display:flex;gap:8px}
+.entry input,.entry button{border:2px solid var(--red);border-radius:2px;background:rgba(7,7,7,.83);color:var(--red);font:inherit;min-height:48px}
+.entry input{flex:1;min-width:0;padding:10px;color:#fff;font-size:16px}
+.entry button{padding:0 20px;font-weight:800;letter-spacing:1px;cursor:pointer}
+.entry input:focus-visible,.entry button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.entry button:disabled{opacity:.6;cursor:wait}
+#message{min-height:1.3em;margin:8px 0 0;font-weight:800;color:#fff;text-shadow:0 1px 4px #000,0 0 12px #000}
+#message.error{color:var(--red)}#message.success{color:var(--green)}
+#reveal{margin:20px auto 0;width:min(640px,100%)}
+#video{display:block;width:100%;max-height:52svh;background:#000}
+[hidden]{display:none!important}
+@media(min-width:768px) and (orientation:landscape){.christmas{background-size:contain;align-items:flex-end}.panel{padding-bottom:8px}}
